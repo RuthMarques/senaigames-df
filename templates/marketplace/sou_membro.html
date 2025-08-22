@@ -1,0 +1,195 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sou Membro - Login</title>
+    <link rel="stylesheet" href="{% static 'styles/style.css' %}">
+</head>
+
+<body>
+
+    <div class="login-container">
+        <!-- Lado esquerdo - Formulário -->
+        <div class="form-side">
+            <div class="logo-section">
+                <h1 class="logo-title">Candango Neural Ascensiony</h1>
+                <p class="logo-subtitle">Login</p>
+            </div>
+
+            <form action="#" method="POST" class="login-form">
+                <div class="input-group">
+                    <label for="email" class="form-label">Email Address</label>
+                    <div class="input-wrapper">
+                        <input type="email" id="email" name="usuario" class="form-control" 
+                               placeholder="Digite seu e-mail" required>
+                    </div>
+                </div>
+
+                <div class="input-group">
+                    <label for="senha" class="form-label">Password</label>
+                    <div class="input-wrapper">
+                        <input type="password" id="senha" name="senha" class="form-control" 
+                               placeholder="Digite sua senha" required>
+                    </div>
+
+                    <p>ID do Gênero: {{ chave }} - Nome: {{ valor.nome }}</p>   
+
+                    <select>
+                        {% for chave, valor in cards.items %}
+                            <option value="{{chave}}">{{ valor.nome }}</option>    
+                        {% endfor %}
+                    </select>
+                </div>
+
+                <div class="form-options">
+                    <div class="checkbox-wrapper">
+                        <input type="checkbox" id="remember">
+                        <label for="remember">Remember Me</label>
+                    </div>
+                    <a href="#" class="forgot-link">Forgot Your Password?</a>
+                </div>
+
+                <button type="submit" class="btn-login">Log In</button>
+
+                <div class="register-text">
+                    Don't have an account? <a href="#" class="register-link">Get SeedProd Now</a>
+                </div>
+            </form>
+        </div>
+
+        <!-- Lado direito - Ilustração futurista -->
+        <div class="illustration-side">
+            <!-- Estrelas -->
+            <div class="stars">
+                <div class="star"></div>
+                <div class="star"></div>
+                <div class="star"></div>
+                <div class="star"></div>
+                <div class="star"></div>
+                <div class="star"></div>
+            </div>
+
+            <!-- Meteoros -->
+            <div class="meteors">
+                <div class="meteor"></div>
+                <div class="meteor"></div>
+            </div>
+
+            <!-- Montanhas futuristas -->
+            <div class="mountains"></div>
+
+            <!-- Nuvens -->
+            <div class="clouds">
+                <div class="cloud cloud-1"></div>
+                <div class="cloud cloud-2"></div>
+            </div>
+
+            <!-- Foguete -->
+            <div class="rocket">
+                <div class="rocket-tip"></div>
+                <div class="rocket-body">
+                    <div class="rocket-window"></div>
+                    <div class="rocket-fins">
+                        <div class="rocket-fin left"></div>
+                        <div class="rocket-fin right"></div>
+                    </div>
+                </div>
+                <div class="rocket-flames">
+                    <div class="flame flame-1"></div>
+                    <div class="flame flame-2"></div>
+                    <div class="flame flame-3"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Adicionar mais estrelas dinamicamente
+        document.addEventListener('DOMContentLoaded', function() {
+            const starsContainer = document.querySelector('.stars');
+            const numberOfStars = 20;
+
+            for (let i = 0; i < numberOfStars; i++) {
+                const star = document.createElement('div');
+                star.className = 'star';
+                star.style.top = Math.random() * 50 + '%';
+                star.style.left = Math.random() * 100 + '%';
+                star.style.animationDelay = Math.random() * 3 + 's';
+                star.style.animationDuration = (Math.random() * 2 + 2) + 's';
+                starsContainer.appendChild(star);
+            }
+
+            // Efeito de foco nos inputs
+            const inputs = document.querySelectorAll('.form-control');
+            inputs.forEach(input => {
+                input.addEventListener('focus', function() {
+                    this.parentElement.classList.add('focused');
+                });
+
+                input.addEventListener('blur', function() {
+                    if (!this.value) {
+                        this.parentElement.classList.remove('focused');
+                    }
+                });
+            });
+
+            // Animação do botão de login
+            const loginBtn = document.querySelector('.btn-login');
+            loginBtn.addEventListener('mouseenter', function() {
+                this.style.transform = 'translateY(-3px) scale(1.02)';
+            });
+
+            loginBtn.addEventListener('mouseleave', function() {
+                this.style.transform = 'translateY(0) scale(1)';
+            });
+
+            // Validação simples do formulário
+            const form = document.querySelector('.login-form');
+            form.addEventListener('submit', function(e) {
+                e.preventDefault();
+                
+                const email = document.getElementById('email').value;
+                const password = document.getElementById('senha').value;
+                
+                if (!email || !password) {
+                    alert('Por favor, preencha todos os campos.');
+                    return;
+                }
+                
+                // Aqui você pode adicionar a lógica de envio do formulário
+                console.log('Formulário enviado:', { email, password });
+                
+                // Animação de sucesso
+                loginBtn.style.background = 'linear-gradient(45deg, #00ff00, #00ffff)';
+                loginBtn.textContent = 'ENTRANDO...';
+                
+                setTimeout(() => {
+                    loginBtn.style.background = 'linear-gradient(45deg, var(--accent-magenta), var(--accent-cyan))';
+                    loginBtn.textContent = 'LOG IN';
+                }, 2000);
+            });
+        });
+
+        // Efeito parallax suave para o foguete
+        window.addEventListener('mousemove', function(e) {
+            const rocket = document.querySelector('.rocket');
+            const x = (e.clientX / window.innerWidth) * 10 - 5;
+            const y = (e.clientY / window.innerHeight) * 10 - 5;
+            
+            rocket.style.transform = `translateX(calc(-50% + ${x}px)) translateY(${y}px)`;
+        });
+
+        // Animação das chamas do foguete mais intensa
+        setInterval(() => {
+            const flames = document.querySelectorAll('.flame');
+            flames.forEach(flame => {
+                const intensity = Math.random() * 0.3 + 0.8;
+                flame.style.transform = `scale(${intensity}) rotate(${Math.random() * 4 - 2}deg)`;
+            });
+        }, 100);
+    </script>
+</body>
+</html>

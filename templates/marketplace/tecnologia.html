@@ -1,0 +1,362 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tecnologias</title>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Roboto:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="stylesheet" href="{% static 'styles/style.css' %}">
+</head>
+
+<body>
+    <!-- Partículas de fundo animadas -->
+    <div class="particles-container">
+        <div class="particle"></div>
+        <div class="particle"></div>
+        <div class="particle"></div>
+        <div class="particle"></div>
+        <div class="particle"></div>
+        <div class="particle"></div>
+        <div class="particle"></div>
+        <div class="particle"></div>
+    </div>
+
+    <!-- Grid de fundo futurista -->
+    <div class="grid-background"></div>
+
+    <div class="config-container">
+        <!-- Lado esquerdo - Menu de Tecnologias -->
+        <div class="tech-sidebar">
+            <!-- Logo/Ícone futurista -->
+            <div class="logo-container">
+                <div class="logo-circle">
+                    <i class="fas fa-cogs"></i>
+                </div>
+                <div class="logo-rings">
+                    <div class="ring ring-1"></div>
+                    <div class="ring ring-2"></div>
+                    <div class="ring ring-3"></div>
+                </div>
+            </div>
+
+            <div class="sidebar-header">
+                <h1 class="sidebar-title">
+                    <span class="title-word">CONFIGURAÇÕES</span>
+                    <span class="title-word">TECNOLÓGICAS</span>
+                </h1>
+                <p class="sidebar-subtitle">Stack do Projeto</p>
+            </div>
+
+            <!-- Menu de tecnologias -->
+            <nav class="tech-menu">
+                <div class="menu-item active" data-tech="python">
+                    <div class="menu-icon">
+                        <i class="fab fa-python"></i>
+                    </div>
+                    <div class="menu-content">
+                        <span class="menu-title">Python</span>
+                        <span class="menu-desc">Core Language</span>
+                    </div>
+                    <div class="menu-indicator"></div>
+                </div>
+
+                <div class="menu-item" data-tech="mediapipe">
+                    <div class="menu-icon">
+                        <i class="fas fa-hand-paper"></i>
+                    </div>
+                    <div class="menu-content">
+                        <span class="menu-title">MediaPipe</span>
+                        <span class="menu-desc">Computer Vision</span>
+                    </div>
+                    <div class="menu-indicator"></div>
+                </div>
+
+                <div class="menu-item" data-tech="scikit">
+                    <div class="menu-icon">
+                        <i class="fas fa-brain"></i>
+                    </div>
+                    <div class="menu-content">
+                        <span class="menu-title">Scikit-learn</span>
+                        <span class="menu-desc">Machine Learning</span>
+                    </div>
+                    <div class="menu-indicator"></div>
+                </div>
+
+                <div class="menu-item" data-tech="pandas">
+                    <div class="menu-icon">
+                        <i class="fas fa-table"></i>
+                    </div>
+                    <div class="menu-content">
+                        <span class="menu-title">Pandas</span>
+                        <span class="menu-desc">Data Processing</span>
+                    </div>
+                    <div class="menu-indicator"></div>
+                </div>
+
+                <div class="menu-item" data-tech="pygame">
+                    <div class="menu-icon">
+                        <i class="fas fa-gamepad"></i>
+                    </div>
+                    <div class="menu-content">
+                        <span class="menu-title">Pygame</span>
+                        <span class="menu-desc">Graphics Engine</span>
+                    </div>
+                    <div class="menu-indicator"></div>
+                </div>
+            </nav>
+
+            <!-- Estatísticas rápidas -->
+            <div class="sidebar-stats">
+                <div class="stat-mini">
+                    <span class="stat-number">5</span>
+                    <span class="stat-label">Tecnologias</span>
+                </div>
+                <div class="stat-mini">
+                    <span class="stat-number">100%</span>
+                    <span class="stat-label">Python</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Lado direito - Detalhes da Tecnologia -->
+        <div class="tech-details">
+            <!-- Estrelas -->
+            <div class="stars">
+                <div class="star"></div>
+                <div class="star"></div>
+                <div class="star"></div>
+                <div class="star"></div>
+                <div class="star"></div>
+                <div class="star"></div>
+            </div>
+
+            <!-- Meteoros -->
+            <div class="meteors">
+                <div class="meteor"></div>
+                <div class="meteor"></div>
+            </div>
+
+            <!-- Conteúdo da tecnologia selecionada -->
+            <div class="tech-content-area">
+                <!-- Python (ativo por padrão) -->
+                <div class="tech-info active" id="python-info">
+                    <div class="tech-header-detail">
+                        <div class="tech-icon-large">
+                            <i class="fab fa-python"></i>
+                        </div>
+                        <div class="tech-title-section">
+                            <h2 class="tech-name">Python</h2>
+                            <div class="tech-version">v3.11+</div>
+                            <div class="tech-status">
+                                <span class="status-indicator active"></span>
+                                Ativo
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="tech-description">
+                        <p>A linguagem de programação principal do projeto. Python oferece simplicidade e poder para construir a lógica do sistema, processar dados e integrar todas as bibliotecas necessárias de forma eficiente.</p>
+                    </div>
+
+                    <div class="tech-features-grid">
+                        <div class="feature-item">
+                            <i class="fas fa-rocket"></i>
+                            <span>Simplicidade</span>
+                        </div>
+                        <div class="feature-item">
+                            <i class="fas fa-puzzle-piece"></i>
+                            <span>Versatilidade</span>
+                        </div>
+                        <div class="feature-item">
+                            <i class="fas fa-users"></i>
+                            <span>Comunidade</span>
+                        </div>
+                        <div class="feature-item">
+                            <i class="fas fa-book"></i>
+                            <span>Bibliotecas</span>
+                        </div>
+                    </div>
+
+                    <div class="tech-specs">
+                        <h3>Especificações Técnicas</h3>
+                        <div class="spec-grid">
+                            <div class="spec-item">
+                                <span class="spec-label">Versão:</span>
+                                <span class="spec-value">3.11.0+</span>
+                            </div>
+                            <div class="spec-item">
+                                <span class="spec-label">Tipo:</span>
+                                <span class="spec-value">Interpretada</span>
+                            </div>
+                            <div class="spec-item">
+                                <span class="spec-label">Paradigma:</span>
+                                <span class="spec-value">Multi-paradigma</span>
+                            </div>
+                            <div class="spec-item">
+                                <span class="spec-label">Performance:</span>
+                                <span class="spec-value">Alta</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- MediaPipe -->
+                <div class="tech-info" id="mediapipe-info">
+                    <div class="tech-header-detail">
+                        <div class="tech-icon-large">
+                            <i class="fas fa-hand-paper"></i>
+                        </div>
+                        <div class="tech-title-section">
+                            <h2 class="tech-name">MediaPipe</h2>
+                            <div class="tech-version">v0.10+</div>
+                            <div class="tech-status">
+                                <span class="status-indicator active"></span>
+                                Ativo
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="tech-description">
+                        <p>Biblioteca poderosa do Google para detecção de pontos-chave em mãos, rostos e corpos em tempo real. Essencial para capturar gestos e movimentos que controlam a interface do sistema.</p>
+                    </div>
+
+                    <div class="tech-features-grid">
+                        <div class="feature-item">
+                            <i class="fas fa-clock"></i>
+                            <span>Tempo Real</span>
+                        </div>
+                        <div class="feature-item">
+                            <i class="fas fa-crosshairs"></i>
+                            <span>Precisão</span>
+                        </div>
+                        <div class="feature-item">
+                            <i class="fab fa-google"></i>
+                            <span>Google AI</span>
+                        </div>
+                        <div class="feature-item">
+                            <i class="fas fa-eye"></i>
+                            <span>Computer Vision</span>
+                        </div>
+                    </div>
+
+                    <div class="tech-specs">
+                        <h3>Especificações Técnicas</h3>
+                        <div class="spec-grid">
+                            <div class="spec-item">
+                                <span class="spec-label">Versão:</span>
+                                <span class="spec-value">0.10.7+</span>
+                            </div>
+                            <div class="spec-item">
+                                <span class="spec-label">Tipo:</span>
+                                <span class="spec-value">Framework CV</span>
+                            </div>
+                            <div class="spec-item">
+                                <span class="spec-label">Detecção:</span>
+                                <span class="spec-value">21 pontos/mão</span>
+                            </div>
+                            <div class="spec-item">
+                                <span class="spec-label">FPS:</span>
+                                <span class="spec-value">30+ fps</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Scikit-learn -->
+                <div class="tech-info" id="scikit-info">
+                    <div class="tech-header-detail">
+                        <div class="tech-icon-large">
+                            <i class="fas fa-brain"></i>
+                        </div>
+                        <div class="tech-title-section">
+                            <h2 class="tech-name">Scikit-learn</h2>
+                            <div class="tech-version">v1.3+</div>
+                            <div class="tech-status">
+                                <span class="status-indicator active"></span>
+                                Ativo
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="tech-description">
+                        <p>Ferramenta principal para aprendizado de máquina. Utilizamos seus algoritmos para treinar modelos que reconhecem padrões nos dados de movimento e convertem gestos complexos em comandos específicos.</p>
+                    </div>
+
+                    <div class="tech-features-grid">
+                        <div class="feature-item">
+                            <i class="fas fa-algorithm"></i>
+                            <span>Algoritmos</span>
+                        </div>
+                        <div class="feature-item">
+                            <i class="fas fa-pattern"></i>
+                            <span>Padrões</span>
+                        </div>
+                        <div class="feature-item">
+                            <i class="fas fa-chart-line"></i>
+                            <span>Predição</span>
+                        </div>
+                        <div class="feature-item">
+                            <i class="fas fa-cog"></i>
+                            <span>Otimização</span>
+                        </div>
+                    </div>
+
+                    <div class="tech-specs">
+                        <h3>Especificações Técnicas</h3>
+                        <div class="spec-grid">
+                            <div class="spec-item">
+                                <span class="spec-label">Versão:</span>
+                                <span class="spec-value">1.3.2+</span>
+                            </div>
+                            <div class="spec-item">
+                                <span class="spec-label">Tipo:</span>
+                                <span class="spec-value">ML Library</span>
+                            </div>
+                            <div class="spec-item">
+                                <span class="spec-label">Algoritmos:</span>
+                                <span class="spec-value">100+ modelos</span>
+                            </div>
+                            <div class="spec-item">
+                                <span class="spec-label">Precisão:</span>
+                                <span class="spec-value">95%+</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Pandas -->
+                <div class="tech-info" id="pandas-info">
+                    <div class="tech-header-detail">
+                        <div class="tech-icon-large">
+                            <i class="fas fa-table"></i>
+                        </div>
+                        <div class="tech-title-section">
+                            <h2 class="tech-name">Pandas</h2>
+                            <div class="tech-version">v2.0+</div>
+                            <div class="tech-status">
+                                <span class="status-indicator active"></span>
+                                Ativo
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="tech-description">
+                        <p>Fundamental para tratamento de dados. Com Pandas, organizamos, limpamos e manipulamos grandes conjuntos de dados de movimento para que os modelos de ML sejam treinados de forma eficiente e precisa.</p>
+                    </div>
+
+                    <div class="tech-features-grid">
+                        <div class="feature-item">
+                            <i class="fas fa-sort"></i>
+                            <span>Organização</span>
+                        </div>
+                        <div class="feature-item">
+                            <i class="fas fa-broom"></i>
+                            <span>Limpeza</span>
+                        </div>
+                        <div class="feature-item">
+                            <i class="fas fa-tachometer-alt"></i>
+                     
+(Content truncated due to size limit. Use page ranges or line ranges to read remaining content)
